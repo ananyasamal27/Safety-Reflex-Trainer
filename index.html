@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Safety Reflex Trainer – Neon Mode</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hud">
+    <h1>Safety Reflex Trainer</h1>
+    <div class="stats">
+      <span>Score: <span id="score">0</span></span>
+      <span>Time: <span id="timer">30</span>s</span>
+      <span>Level: <span id="level">1</span></span>
+    </div>
+    <button id="rulesBtn">❓ Rules</button>
+    <button id="startBtn">▶ Start Game</button>
+  </header>
+
+  <div id="gameArea"></div>
+
+  <!-- RULES MODAL -->
+  <div id="rulesModal" class="modal">
+    <div class="modal-content">
+      <h2>Game Rules</h2>
+      <ul>
+        <li>Click or tap the <span class="safeSample">🟢 Safe Circles</span> to gain points.</li>
+        <li>Avoid clicking the <span class="hazardSample">⚡ Hazards</span> or you lose time!</li>
+        <li>Your aim: score as high as possible before time ends.</li>
+        <li>Each level speeds up the spawn rate — stay sharp!</li>
+      </ul>
+      <button id="closeRules" class="primary-btn">Got it ✔</button>
+    </div>
+  </div>
+
+  <audio id="ping" src="https://cdn.pixabay.com/download/audio/2021/08/04/audio_51b7d8c30d.mp3" preload="auto"></audio>
+  <audio id="alert" src="https://cdn.pixabay.com/download/audio/2021/08/04/audio_219d5dd99e.mp3" preload="auto"></audio>
+
+  <script src="app.js"></script>
+</body>
+</html>

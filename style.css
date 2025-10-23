@@ -1,0 +1,67 @@
+:root {
+  --bg:#050505;
+  --safe:#00ff99;
+  --danger:#ff003c;
+  --white:#ffffff;
+  --font:"Poppins",sans-serif;
+}
+
+body{
+  margin:0;
+  background:radial-gradient(circle at center,#0a0a0a 40%,#000 100%);
+  font-family:var(--font);
+  color:var(--white);
+  height:100vh;overflow:hidden;
+}
+
+/* HUD */
+.hud{text-align:center;padding:1rem;background:#000;box-shadow:0 0 20px rgba(0,255,150,0.6);}
+.hud h1{margin:0 0 1.2rem 0;font-size:1.8rem;color:#fff;text-shadow:0 0 8px var(--safe);}
+.stats span{margin:0 1rem;font-weight:600;}
+#startBtn,#rulesBtn{
+  margin-top:0.6rem;
+  background:linear-gradient(90deg,var(--safe),var(--danger));
+  border:none;color:#000;font-weight:600;
+  border-radius:8px;padding:0.5rem 1rem;cursor:pointer;transition:0.3s;
+}
+#startBtn:hover,#rulesBtn:hover{filter:brightness(1.2);}
+
+/* GAME AREA */
+#gameArea{position:relative;width:100%;height:calc(100vh - 170px);overflow:hidden;cursor:crosshair;}
+.safe,.hazard{
+  position:absolute;width:60px;height:60px;border-radius:50%;
+  display:flex;justify-content:center;align-items:center;font-size:1.6rem;
+  user-select:none;transition:transform 0.2s;
+}
+.safe{background:var(--safe);color:#000;box-shadow:0 0 20px var(--safe);}
+.hazard{background:var(--danger);color:#fff;box-shadow:0 0 25px var(--danger);}
+.flash-safe{animation:flashGreen 0.3s;}
+.flash-danger{animation:flashRed 0.3s;}
+@keyframes flashGreen{0%{background:var(--safe);}50%{background:#fff;}100%{background:var(--safe);}}
+@keyframes flashRed{0%{background:var(--danger);}50%{background:#fff;}100%{background:var(--danger);}}
+
+/* RULES MODAL */
+.modal{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,0.7);
+  display:none;justify-content:center;align-items:center;
+  z-index:20;
+}
+.modal-content{
+  background:#111;color:#fff;
+  border:1px solid #00ff99;
+  border-radius:12px;
+  box-shadow:0 0 20px rgba(0,255,150,0.4);
+  padding:1.5rem;
+  width:90%;max-width:380px;text-align:left;
+}
+.modal-content h2{text-align:center;margin-top:0;color:var(--safe);}
+.modal-content ul{padding-left:1.2rem;line-height:1.6;}
+.safeSample{color:var(--safe);}
+.hazardSample{color:var(--danger);}
+.primary-btn{
+  display:block;margin:1rem auto 0;
+  background:linear-gradient(90deg,var(--safe),var(--danger));
+  border:none;color:#000;font-weight:700;
+  padding:0.5rem 1rem;border-radius:8px;cursor:pointer;
+}
